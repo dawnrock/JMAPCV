@@ -16,15 +16,12 @@
   --glass: rgba(14, 26, 43, 0.86);
   --border: rgba(147, 163, 184, 0.22);
   --font-display: 'Bricolage Grotesque', 'Public Sans', sans-serif;
-  /* Botones: radio y movimiento del icono al pasar el ratón */
+  /* Botones: forma, separación icono-texto y relleno que barre al pasar el ratón */
   --btn-radius: 999px;
-  --nudge-x: 10px;
-  --nudge-y: -7px;
-  --nudge-rot: 8deg;
-  --nudge-dur: 350ms;
-  --nudge-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --nudge-gap: 14px;
+  --btn-gap: 14px;
   --btn-icon-size: 1em;
+  --sweep-dur: 350ms;
+  --sweep-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
 
@@ -434,34 +431,62 @@ h5 {
   gap: 8px;
 }
 
-.btn:hover {
-  border-color: var(--text-primary);
-}
-
 /* Icono y texto juntos, centrados como grupo dentro del botón */
 .btn-label {
   display: inline-flex;
   align-items: center;
-  gap: var(--nudge-gap);
+  gap: var(--btn-gap);
   white-space: nowrap;
 }
 
 .btn-label > i {
   font-size: var(--btn-icon-size);
-  transition: transform var(--nudge-dur) var(--nudge-ease);
 }
 
-/* Al pasar el ratón, el icono se desplaza en la dirección de la acción */
-.btn:hover .btn-label > i,
-.btn:focus-visible .btn-label > i,
-.email-btn:hover .btn-label > i,
-.email-btn:focus-visible .btn-label > i {
-  transform: translate(var(--nudge-x), var(--nudge-y));
+/* Relleno que barre de izquierda a derecha al pasar el ratón.
+   Principal (amarillo): se rellena de azul tinta y el texto pasa a amarillo.
+   Secundario (blanco): se rellena de amarillo y el texto pasa a tinta.
+   El ::before queda entre el fondo del botón y su contenido gracias a isolation. */
+.btn,
+.contact-btn,
+.social-btn,
+.icon-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--sweep-dur) ease, border-color var(--sweep-dur) ease;
 }
 
-.btn:hover .btn-label > i.fa-paper-plane,
-.btn:focus-visible .btn-label > i.fa-paper-plane {
-  transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot));
+.btn::before,
+.contact-btn::before,
+.social-btn::before,
+.icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--marker);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--sweep-dur) var(--sweep-ease);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before,
+.contact-btn:hover::before,
+.contact-btn:focus-visible::before,
+.social-btn:hover::before,
+.social-btn:focus-visible::before,
+.icon-btn:hover::before,
+.icon-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Secundarios: blanco en reposo, amarillo al pasar el ratón */
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--marker);
+  color: var(--marker-ink);
 }
 
 /* Primary = main call to action (filled), secondary = outline */
@@ -472,10 +497,15 @@ h5 {
   font-weight: 600;
 }
 
-.btn.primary:hover {
-  background: #ffd36e;
-  border-color: #ffd36e;
-  color: var(--marker-ink);
+.btn.primary::before,
+.email-btn::before {
+  background: var(--bg-dark);
+}
+
+.btn.primary:hover,
+.btn.primary:focus-visible {
+  border-color: var(--marker);
+  color: var(--marker);
 }
 
 .btn.secondary {
@@ -483,9 +513,9 @@ h5 {
   color: var(--text-primary);
 }
 
-.btn.secondary:hover {
-  background: rgba(234, 240, 247, 0.06);
-  color: #fff;
+.btn.secondary:hover,
+.btn.secondary:focus-visible {
+  color: var(--marker-ink);
 }
 
 .hero-image {
@@ -1019,16 +1049,18 @@ h5 {
   text-decoration: none;
   border-radius: var(--btn-radius);
   border: 1px solid var(--border);
-  transition: color 0.2s, border-color 0.2s;
+  transition: color var(--sweep-dur) ease, border-color var(--sweep-dur) ease;
   font-size: 0.95rem;
   cursor: pointer;
   font-family: inherit;
 }
 
 .contact-btn:hover,
-.social-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.contact-btn:focus-visible,
+.social-btn:hover,
+.social-btn:focus-visible {
+  border-color: var(--marker);
+  color: var(--marker-ink);
 }
 
 .email-btn {
@@ -1040,10 +1072,10 @@ h5 {
   background: var(--marker);
 }
 
-.email-btn:hover {
-  color: var(--marker-ink);
-  border-color: #ffd36e;
-  background: #ffd36e;
+.email-btn:hover,
+.email-btn:focus-visible {
+  color: var(--marker);
+  border-color: var(--marker);
 }
 
 .email-text {
@@ -1061,9 +1093,10 @@ h5 {
   transition: all 0.3s ease;
 }
 
-.icon-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  border-color: var(--marker);
+  color: var(--marker-ink);
 }
 
 .copy-btn.copied {
@@ -1082,6 +1115,12 @@ h5 {
 
 .social-btn.github i {
   color: #fff;
+}
+
+/* Sobre el relleno amarillo, los logos toman el color del texto para mantener el contraste */
+.social-btn:hover i,
+.social-btn:focus-visible i {
+  color: inherit;
 }
 
 @media (max-width: 720px) {
