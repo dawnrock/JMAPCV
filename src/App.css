@@ -23,7 +23,7 @@
   --nudge-rot: 19deg;
   --nudge-dur: 590ms;
   --nudge-ease: ease;
-  --nudge-gap: 19px;
+  --nudge-gap: 12px;
   --btn-icon-size: 1.15em;
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
@@ -438,27 +438,16 @@ h5 {
   border-color: var(--text-primary);
 }
 
-/* Texto centrado en el botón; el icono se coloca a su izquierda sin desplazarlo.
-   El relleno es simétrico y deja sitio al icono en ambos lados. */
-.btn,
-.email-btn {
-  padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
-  padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
-}
-
+/* Icono y texto juntos, centrados como grupo dentro del botón */
 .btn-label {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nudge-gap);
   white-space: nowrap;
 }
 
 .btn-label > i {
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  margin-right: var(--nudge-gap);
   font-size: var(--btn-icon-size);
-  transform: translateY(-50%);
   transition: transform var(--nudge-dur) var(--nudge-ease);
 }
 
@@ -467,12 +456,12 @@ h5 {
 .btn:focus-visible .btn-label > i,
 .email-btn:hover .btn-label > i,
 .email-btn:focus-visible .btn-label > i {
-  transform: translate(var(--nudge-x), calc(-50% + var(--nudge-y)));
+  transform: translate(var(--nudge-x), var(--nudge-y));
 }
 
 .btn:hover .btn-label > i.fa-paper-plane,
 .btn:focus-visible .btn-label > i.fa-paper-plane {
-  transform: translate(var(--nudge-x), calc(-50% + var(--nudge-y))) rotate(var(--nudge-rot));
+  transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot));
 }
 
 /* Primary = main call to action (filled), secondary = outline */
@@ -1044,7 +1033,7 @@ h5 {
 
 .email-btn {
   min-width: 0;
-  padding: 14px calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
+  padding: 14px 28px;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--marker-ink);
@@ -1111,10 +1100,7 @@ h5 {
     flex: 1;
     width: auto;
     max-width: none;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 8px);
-    padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 8px);
+    padding: 12px 14px;
   }
 }
 
@@ -1300,7 +1286,5 @@ h5 {
   .btn {
     width: 100%;
     max-width: 250px;
-    padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 4px);
-    padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 4px);
   }
 }
