@@ -18,7 +18,7 @@
     "greeting": "Hi, I'm",
     "name": "José Manuel Alba Peña",
     "role": "Full Stack Developer",
-    "description": "I turn business requirements into solid web applications with <0>.NET, C# and Angular</0>, giving equal care to architecture and user experience. 5 years building software for <0>banking, healthcare and logistics</0>.",
+    "description": "I turn business requirements into solid, maintainable web applications, giving equal care to architecture, code quality and user experience. I have spent 5 years building software end to end for <0>banking, healthcare and logistics</0>, and I adapt quickly to whatever technology each project needs.",
     "contact": "Contact",
     "view_cv": "View CV",
     "scroll": "Go to About Me",
@@ -75,6 +75,18 @@
     "courses_title": "Recent courses",
     "academic_title": "Academic background",
     "courses": [
+      {
+        "degree": "Clean Code and Refactoring",
+        "school": "DEXS · Knowmad Mood",
+        "date": "Nov 2026 · 16 h",
+        "note": "Intention-revealing names, clean functions, error handling, SOLID principles, testing and TDD, refactoring and code smells."
+      },
+      {
+        "degree": "REST API Design with OpenAPI",
+        "school": "DEXS · Knowmad Mood",
+        "date": "Nov 2026 · 16 h",
+        "note": "REST philosophy, API First approach, defining and validating OpenAPI contracts, mock servers, API testing and documentation generation."
+      },
       {
         "degree": "Domain-Driven Design (DDD)",
         "school": "DEXS · Knowmad Mood",

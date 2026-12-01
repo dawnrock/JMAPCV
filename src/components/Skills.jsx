@@ -12,8 +12,19 @@ const Skills = () => {
         "JavaScript (ES6+)": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
         "HTML5/CSS3": "https://developer.mozilla.org/en-US/docs/Web/HTML",
         "jQuery": "https://jquery.com/",
+        "Thymeleaf": "https://www.thymeleaf.org/",
+        "HTMX": "https://htmx.org/",
+        "Bootstrap": "https://getbootstrap.com/",
         // Backend
         ".NET Core / C#": "https://dotnet.microsoft.com/",
+        "Java 21": "https://dev.java/",
+        "Spring Boot": "https://spring.io/projects/spring-boot",
+        "Spring Security / JWT": "https://spring.io/projects/spring-security",
+        "Spring Data JPA": "https://spring.io/projects/spring-data-jpa",
+        "JUnit 5": "https://junit.org/junit5/",
+        "ArchUnit": "https://www.archunit.org/",
+        "PostgreSQL": "https://www.postgresql.org/",
+        "Flyway": "https://www.red-gate.com/products/flyway/",
         "Entity Framework": "https://learn.microsoft.com/ef/",
         "LINQ": "https://learn.microsoft.com/dotnet/csharp/linq/",
         "DDD": "https://martinfowler.com/bliki/DomainDrivenDesign.html",
@@ -31,6 +42,10 @@ const Skills = () => {
         "Azure DevOps": "https://azure.microsoft.com/products/devops/",
         "GitHub Actions": "https://github.com/features/actions",
         "SharePoint": "https://www.microsoft.com/microsoft-365/sharepoint/collaboration",
+        "Maven": "https://maven.apache.org/",
+        "Docker": "https://www.docker.com/",
+        "Render": "https://render.com/",
+        "OpenAPI / Swagger": "https://swagger.io/specification/",
         // AI
         "GitHub Copilot": "https://github.com/features/copilot",
         "Google NotebookLM": "https://notebooklm.google.com/",
@@ -45,17 +60,17 @@ const Skills = () => {
         {
             title: t('skills.categories.frontend'),
             icon: "fa-code",
-            skills: ["Angular 13+", "React", "JavaScript (ES6+)", "HTML5/CSS3", "jQuery"]
+            skills: ["Angular 13+", "React", "JavaScript (ES6+)", "HTML5/CSS3", "jQuery", "Thymeleaf", "HTMX", "Bootstrap"]
         },
         {
             title: t('skills.categories.backend'),
             icon: "fa-server",
-            skills: [".NET Core / C#", "Entity Framework", "LINQ", "DDD", "xUnit", "Moq", "SQL Server", "MySQL", "Intersystems IRIS"]
+            skills: [".NET Core / C#", "Entity Framework", "LINQ", "Java 21", "Spring Boot", "Spring Security / JWT", "Spring Data JPA", "DDD", "xUnit", "Moq", "JUnit 5", "ArchUnit", "SQL Server", "MySQL", "PostgreSQL", "Flyway", "Intersystems IRIS"]
         },
         {
             title: t('skills.categories.tools'),
             icon: "fa-cloud",
-            skills: ["Git / GitLab", "Azure", "Azure DevOps", "GitHub Actions", "SharePoint", "Jira", "Postman", "Kibana"]
+            skills: ["Git / GitLab", "Azure", "Azure DevOps", "GitHub Actions", "Docker", "Maven", "Render", "OpenAPI / Swagger", "SharePoint", "Jira", "Postman", "Kibana"]
         },
         {
             title: t('skills.categories.ai'),

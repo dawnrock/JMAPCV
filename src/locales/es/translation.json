@@ -18,7 +18,7 @@
         "greeting": "Hola, soy",
         "name": "José Manuel Alba Peña",
         "role": "Desarrollador Full Stack",
-        "description": "Convierto requisitos de negocio en aplicaciones web sólidas con <0>.NET, C# y Angular</0>, cuidando por igual la arquitectura y la experiencia de usuario. 5 años desarrollando software para <0>banca, salud y logística</0>.",
+        "description": "Convierto requisitos de negocio en aplicaciones web sólidas y mantenibles, cuidando por igual la arquitectura, la calidad del código y la experiencia de usuario. Llevo 5 años desarrollando software de principio a fin para <0>banca, salud y logística</0>, y me adapto con rapidez a la tecnología que necesite cada proyecto.",
         "contact": "Contactar",
         "view_cv": "Ver CV",
         "scroll": "Ir a Sobre mí",
@@ -75,6 +75,18 @@
         "courses_title": "Cursos recientes",
         "academic_title": "Formación académica",
         "courses": [
+            {
+                "degree": "Clean Code y refactorización",
+                "school": "DEXS · Knowmad Mood",
+                "date": "Nov 2026 · 16 h",
+                "note": "Nombres con intención, funciones limpias, manejo de errores, principios SOLID, testing y TDD, refactorización y code smells."
+            },
+            {
+                "degree": "Diseño de API REST. OpenAPI",
+                "school": "DEXS · Knowmad Mood",
+                "date": "Nov 2026 · 16 h",
+                "note": "Filosofía REST, enfoque API First, definición y validación de contratos OpenAPI, servidores mock, pruebas de APIs y generación de documentación."
+            },
             {
                 "degree": "Domain-Driven Design (DDD)",
                 "school": "DEXS · Knowmad Mood",
