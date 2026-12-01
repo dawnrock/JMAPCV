@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'CV - José Manuel Alba Peña',
         short_name: 'CV José Manuel',
         description: 'CV interactivo de José Manuel Alba Peña',
-        theme_color: '#0a0118',
-        background_color: '#0a0118',
+        theme_color: '#0e1a2b',
+        background_color: '#0e1a2b',
         display: 'standalone',
         icons: [
           {
