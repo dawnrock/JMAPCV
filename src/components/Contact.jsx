@@ -35,8 +35,10 @@ const Contact = () => {
                 <div className="contact-grid">
                     <div className="email-row">
                         <a href={`mailto:${EMAIL}`} className="contact-btn email-btn">
-                            <i className="fas fa-envelope" aria-hidden="true"></i>
-                            <span className="email-text">{EMAIL}</span>
+                            <span className="btn-label">
+                                <i className="fas fa-envelope" aria-hidden="true"></i>
+                                <span className="email-text">{EMAIL}</span>
+                            </span>
                         </a>
                         <button
                             type="button"

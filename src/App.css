@@ -18,12 +18,13 @@
   --font-display: 'Bricolage Grotesque', 'Public Sans', sans-serif;
   /* Botones: radio y movimiento del icono al pasar el ratón */
   --btn-radius: 12px;
-  --nudge-x: 10px;
-  --nudge-y: -7px;
-  --nudge-rot: -20deg;
-  --nudge-dur: 350ms;
-  --nudge-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --nudge-gap: 14px;
+  --nudge-x: 14px;
+  --nudge-y: -3px;
+  --nudge-rot: 19deg;
+  --nudge-dur: 590ms;
+  --nudge-ease: ease;
+  --nudge-gap: 19px;
+  --btn-icon-size: 1.15em;
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
 
@@ -422,7 +423,7 @@ h5 {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 1rem;
+  font-size: 1.1rem;
   border: 1px solid rgba(147, 163, 184, 0.4);
   background: transparent;
   color: var(--text-primary);
@@ -437,27 +438,41 @@ h5 {
   border-color: var(--text-primary);
 }
 
-/* Icono que se desplaza en la dirección de la acción */
+/* Texto centrado en el botón; el icono se coloca a su izquierda sin desplazarlo.
+   El relleno es simétrico y deja sitio al icono en ambos lados. */
 .btn,
 .email-btn {
-  gap: var(--nudge-gap);
+  padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
+  padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
 }
 
-.btn i,
-.email-btn i {
+.btn-label {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.btn-label > i {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  margin-right: var(--nudge-gap);
+  font-size: var(--btn-icon-size);
+  transform: translateY(-50%);
   transition: transform var(--nudge-dur) var(--nudge-ease);
 }
 
-.btn:hover i,
-.btn:focus-visible i,
-.email-btn:hover i,
-.email-btn:focus-visible i {
-  transform: translate(var(--nudge-x), var(--nudge-y));
+/* Al pasar el ratón, el icono se desplaza en la dirección de la acción */
+.btn:hover .btn-label > i,
+.btn:focus-visible .btn-label > i,
+.email-btn:hover .btn-label > i,
+.email-btn:focus-visible .btn-label > i {
+  transform: translate(var(--nudge-x), calc(-50% + var(--nudge-y)));
 }
 
-.btn:hover i.fa-paper-plane,
-.btn:focus-visible i.fa-paper-plane {
-  transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot));
+.btn:hover .btn-label > i.fa-paper-plane,
+.btn:focus-visible .btn-label > i.fa-paper-plane {
+  transform: translate(var(--nudge-x), calc(-50% + var(--nudge-y))) rotate(var(--nudge-rot));
 }
 
 /* Primary = main call to action (filled), secondary = outline */
@@ -1029,7 +1044,8 @@ h5 {
 
 .email-btn {
   min-width: 0;
-  padding: 14px 28px;
+  padding: 14px calc(var(--btn-icon-size) + var(--nudge-gap) + 18px);
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--marker-ink);
   border-color: var(--marker);
@@ -1095,7 +1111,10 @@ h5 {
     flex: 1;
     width: auto;
     max-width: none;
-    padding: 12px 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 8px);
+    padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 8px);
   }
 }
 
@@ -1281,5 +1300,7 @@ h5 {
   .btn {
     width: 100%;
     max-width: 250px;
+    padding-left: calc(var(--btn-icon-size) + var(--nudge-gap) + 4px);
+    padding-right: calc(var(--btn-icon-size) + var(--nudge-gap) + 4px);
   }
 }

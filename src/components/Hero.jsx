@@ -25,10 +25,10 @@ const Hero = () => {
                     </p>
                     <div className="hero-buttons">
                         <button type="button" onClick={() => scrollToSection('contact')} className="btn primary">
-                            <i className="fas fa-paper-plane" aria-hidden="true"></i> {t('hero.contact')}
+                            <span className="btn-label"><i className="fas fa-paper-plane" aria-hidden="true"></i>{t('hero.contact')}</span>
                         </button>
                         <a href="/cv.html" target="_blank" rel="noopener noreferrer" className="btn secondary">
-                            <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {t('hero.view_cv')}
+                            <span className="btn-label"><i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>{t('hero.view_cv')}</span>
                         </a>
                     </div>
                 </motion.div>
