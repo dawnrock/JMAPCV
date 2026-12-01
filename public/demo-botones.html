@@ -14,7 +14,7 @@
     --bg: #0e1a2b; --panel: #15243a; --rule: #263852;
     --text: #eaf0f7; --muted: #93a3b8;
     --marker: #f5c04a; --marker-hover: #ffd36e; --marker-ink: #1b1400;
-    --r: 12px;
+    --r: 999px;
     /* Parámetros de la opción 3 (se ajustan con los controles) */
     --nudge-x: 10px;
     --nudge-y: -7px;
@@ -56,8 +56,13 @@
   .sweep { transition: color .35s ease, border-color .35s ease; }
   .sweep:hover { color: var(--marker-ink); border-color: var(--marker); }
   .sweep:hover::before { transform: scaleX(1); }
-  .sweep.p::before { background: var(--text); }
-  .sweep.p:hover { border-color: var(--text); }
+  /* Variantes del barrido sobre el botón amarillo */
+  .sweep.p.v-ink::before { background: var(--bg); }
+  .sweep.p.v-ink:hover { color: var(--marker); border-color: var(--marker); }
+  .sweep.p.v-dark::before { background: #c99428; }
+  .sweep.p.v-dark:hover { color: var(--marker-ink); border-color: #c99428; }
+  .sweep.p.v-light::before { background: var(--marker-hover); }
+  .sweep.p.v-light:hover { color: var(--marker-ink); border-color: var(--marker-hover); }
 
   /* 3 · El icono se desplaza en la dirección de la acción */
   .nudge { gap: var(--nudge-gap); }
@@ -107,8 +112,8 @@
   <div class="radius" role="group" aria-label="Redondeo de las esquinas">
     Esquinas:
     <button type="button" data-r="6px" aria-pressed="false">6 px</button>
-    <button type="button" data-r="12px" aria-pressed="true">12 px</button>
-    <button type="button" data-r="999px" aria-pressed="false">Píldora</button>
+    <button type="button" data-r="12px" aria-pressed="false">12 px</button>
+    <button type="button" data-r="999px" aria-pressed="true">Píldora</button>
   </div>
 
   <section>
@@ -116,8 +121,16 @@
     <div class="row"><a href="#" class="b p lift"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b lift"><i class="fas fa-eye"></i> Ver CV</a></div>
   </section>
   <section>
-    <div><h2>2. Relleno que barre</h2><p>El color de fondo entra deslizándose de izquierda a derecha.</p></div>
-    <div class="row"><a href="#" class="b p sweep"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b sweep"><i class="fas fa-eye"></i> Ver CV</a></div>
+    <div><h2>2A. Relleno que barre: azul tinta</h2><p>El amarillo se convierte en azul tinta con el texto en amarillo, y el secundario hace lo contrario: los dos botones intercambian sus colores.</p></div>
+    <div class="row"><a href="#" class="b p sweep v-ink"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b sweep"><i class="fas fa-arrow-up-right-from-square"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>2B. Relleno que barre: amarillo oscuro</h2><p>El barrido es un tono más oscuro del mismo amarillo. Cambio de color sutil.</p></div>
+    <div class="row"><a href="#" class="b p sweep v-dark"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b sweep"><i class="fas fa-arrow-up-right-from-square"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>2C. Relleno que barre: amarillo claro</h2><p>El barrido es un amarillo más claro, el mismo que usa ahora la web al pasar el ratón. Es el más discreto de los tres.</p></div>
+    <div class="row"><a href="#" class="b p sweep v-light"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b sweep"><i class="fas fa-arrow-up-right-from-square"></i> Ver CV</a></div>
   </section>
   <section>
     <div><h2>3. Icono que se mueve</h2><p>Solo se mueve el icono, en la dirección de la acción: el avión de papel "sale volando" y la flecha apunta hacia fuera. Es el más discreto.</p></div>
