@@ -10,7 +10,7 @@
 - **Idiomas**: Español (Nativo), Inglés (Competencia profesional).
 
 ## Perfil Profesional
-Desarrollador Full Stack con 5 años de experiencia en todo el ciclo de vida del software: análisis, estimación, desarrollo y soporte en producción. Convierto requisitos de negocio en aplicaciones web sólidas con .NET, C# y Angular, cuidando por igual la arquitectura y la experiencia de usuario, en sectores como banca, salud y administración pública.
+Desarrollador Full Stack con 5 años de experiencia en todo el ciclo de vida del software: análisis, estimación, desarrollo y soporte en producción. Convierto requisitos de negocio en aplicaciones web sólidas y mantenibles, cuidando por igual la arquitectura, la calidad del código y la experiencia de usuario, en sectores como banca, salud y administración pública. Me adapto con rapidez a la tecnología que necesite cada proyecto.
 
 ## Experiencia Laboral
 
@@ -42,6 +42,8 @@ Desarrollador Full Stack con 5 años de experiencia en todo el ciclo de vida del
 ## Formación
 
 ### Cursos recientes
+- **Clean Code y refactorización** | DEXS · Knowmad Mood (Nov 2026, 16 h)
+- **Diseño de API REST. OpenAPI** | DEXS · Knowmad Mood (Nov 2026, 16 h)
 - **Domain-Driven Design (DDD)** | DEXS · Knowmad Mood (Oct 2026, 16 h)
 - **Claude Code para desarrollo de software** | DEXS · Knowmad Mood (Oct 2026, 16 h)
 
@@ -51,9 +53,9 @@ Desarrollador Full Stack con 5 años de experiencia en todo el ciclo de vida del
 - **Bachillerato de Artes** | IES Politécnico Jesús Marín (2002 - 2004)
 
 ## Habilidades Técnicas
-- **Frontend**: Angular 13+, React, JavaScript (ES6+), HTML5/CSS3, jQuery.
-- **Backend**: .NET Core / C#, Entity Framework, LINQ, DDD, xUnit, Moq, SQL Server, MySQL, PostgreSQL, Intersystems IRIS, ObjectScript.
-- **Herramientas, Cloud y CI/CD**: Git, GitLab, Azure, Azure DevOps, GitHub Actions, SharePoint, Jira, Postman, Kibana.
+- **Frontend**: Angular 13+, React, JavaScript (ES6+), HTML5/CSS3, jQuery, Thymeleaf, HTMX, Bootstrap.
+- **Backend**: .NET Core / C#, Entity Framework, LINQ, Java 21, Spring Boot, Spring Security / JWT, Spring Data JPA, DDD, xUnit, Moq, JUnit 5, ArchUnit, SQL Server, MySQL, PostgreSQL, Flyway, Intersystems IRIS, ObjectScript.
+- **Herramientas, Cloud y CI/CD**: Git, GitLab, Azure, Azure DevOps, GitHub Actions, Docker, Maven, Render, OpenAPI / Swagger, SharePoint, Jira, Postman, Kibana.
 - **Inteligencia Artificial**: Claude Code, Devin, Graphify, GitHub Copilot, ChatGPT, Google NotebookLM, Google Antigravity.
 
 ## Intereses

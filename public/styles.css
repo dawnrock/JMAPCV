@@ -510,8 +510,19 @@ body {
         line-height: 1.35 !important;
     }
 
+    /* Educación a dos columnas para que el CV quepa en una página */
+    section.education {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        column-gap: 1.6rem !important;
+    }
+
+    section.education h3 {
+        grid-column: 1 / -1 !important;
+    }
+
     .edu-item {
-        margin-bottom: 0.65rem !important;
+        margin-bottom: 0.55rem !important;
     }
 
     .edu-header h4 {
