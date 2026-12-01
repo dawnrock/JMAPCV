@@ -15,6 +15,13 @@
     --text: #eaf0f7; --muted: #93a3b8;
     --marker: #f5c04a; --marker-hover: #ffd36e; --marker-ink: #1b1400;
     --r: 12px;
+    /* Parámetros de la opción 3 (se ajustan con los controles) */
+    --nudge-x: 10px;
+    --nudge-y: -7px;
+    --nudge-rot: -20deg;
+    --nudge-dur: 350ms;
+    --nudge-ease: cubic-bezier(.34,1.56,.64,1);
+    --nudge-gap: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: 'Public Sans', system-ui, sans-serif; line-height: 1.6; padding: 48px 20px 80px; }
@@ -53,9 +60,21 @@
   .sweep.p:hover { border-color: var(--text); }
 
   /* 3 · El icono se desplaza en la dirección de la acción */
-  .nudge i { transition: transform .25s ease; }
-  .nudge:hover i.fa-paper-plane { transform: translate(4px, -3px) rotate(-8deg); }
-  .nudge:hover i.fa-arrow-up-right-from-square { transform: translate(3px, -3px); }
+  .nudge { gap: var(--nudge-gap); }
+  .nudge i { transition: transform var(--nudge-dur) var(--nudge-ease); }
+  .nudge:hover i.fa-paper-plane { transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot)); }
+  .nudge:hover i.fa-arrow-up-right-from-square { transform: translate(var(--nudge-x), var(--nudge-y)); }
+  .nudge.preview i.fa-paper-plane { transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot)); }
+  .nudge.preview i.fa-arrow-up-right-from-square { transform: translate(var(--nudge-x), var(--nudge-y)); }
+
+  .controls { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 28px; padding: 18px; background: var(--panel); border-radius: 10px; }
+  .controls label { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .9rem; color: var(--muted); }
+  .controls output { color: var(--text); font-variant-numeric: tabular-nums; }
+  .controls input[type=range] { grid-column: 1 / -1; accent-color: var(--marker); width: 100%; }
+  .controls select { grid-column: 1 / -1; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; }
+  .controls .actions { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+  .controls .actions button { font: inherit; font-size: .9rem; color: var(--text); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  .controls code { grid-column: 1 / -1; display: block; font-size: .85rem; color: var(--text); background: var(--bg); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; }
   .nudge.p:hover { background: var(--marker-hover); border-color: var(--marker-hover); }
   .nudge:not(.p):hover { border-color: var(--text); }
 
@@ -103,6 +122,26 @@
   <section>
     <div><h2>3. Icono que se mueve</h2><p>Solo se mueve el icono, en la dirección de la acción: el avión de papel "sale volando" y la flecha apunta hacia fuera. Es el más discreto.</p></div>
     <div class="row"><a href="#" class="b p nudge"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b nudge"><i class="fas fa-arrow-up-right-from-square"></i> Ver CV</a></div>
+    <div class="controls" aria-label="Ajustes del movimiento del icono">
+      <label>Distancia horizontal <output id="o-x">10 px</output><input type="range" id="i-x" min="0" max="20" step="1" value="10"></label>
+      <label>Distancia vertical (negativo = hacia arriba) <output id="o-y">-7 px</output><input type="range" id="i-y" min="-20" max="20" step="1" value="-7"></label>
+      <label>Giro del avión <output id="o-rot">-20°</output><input type="range" id="i-rot" min="-45" max="45" step="1" value="-20"></label>
+      <label>Separación icono-texto <output id="o-gap">14 px</output><input type="range" id="i-gap" min="4" max="28" step="1" value="14"></label>
+      <label>Duración <output id="o-dur">350 ms</output><input type="range" id="i-dur" min="80" max="1000" step="10" value="350"></label>
+      <label>Curva del movimiento <span></span>
+        <select id="i-ease">
+          <option value="cubic-bezier(.34,1.56,.64,1)" selected>Con rebote (back-out)</option>
+          <option value="ease">Suave (ease)</option>
+          <option value="linear">Constante (linear)</option>
+          <option value="cubic-bezier(.65,0,.35,1)">Arranque y frenada marcados</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" id="b-preview" aria-pressed="false">Mantener el movimiento visible</button>
+        <button type="button" id="b-reset">Restablecer</button>
+      </div>
+      <code id="css-out"></code>
+    </div>
   </section>
   <section>
     <div><h2>4. Destello</h2><p>Un reflejo de luz recorre el botón al pasar el ratón.</p></div>
@@ -115,6 +154,27 @@
 </main>
 <script>
   document.querySelectorAll('a.b').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  const root = document.documentElement.style;
+  const defs = { x: 10, y: -7, rot: -20, dur: 350, ease: 'cubic-bezier(.34,1.56,.64,1)', gap: 14 };
+  const $ = id => document.getElementById(id);
+  function apply() {
+    const gap = $('i-gap').value; root.setProperty('--nudge-gap', gap + 'px'); $('o-gap').textContent = gap + ' px';
+    const x = $('i-x').value, y = $('i-y').value, rot = $('i-rot').value, dur = $('i-dur').value, ease = $('i-ease').value;
+    root.setProperty('--nudge-x', x + 'px'); root.setProperty('--nudge-y', y + 'px');
+    root.setProperty('--nudge-rot', rot + 'deg'); root.setProperty('--nudge-dur', dur + 'ms'); root.setProperty('--nudge-ease', ease);
+    $('o-x').textContent = x + ' px'; $('o-y').textContent = y + ' px'; $('o-rot').textContent = rot + '°'; $('o-dur').textContent = dur + ' ms';
+    $('css-out').textContent = `--nudge-x: ${x}px;\n--nudge-y: ${y}px;\n--nudge-rot: ${rot}deg;\n--nudge-dur: ${dur}ms;\n--nudge-ease: ${ease};\n--nudge-gap: ${gap}px;`;
+  }
+  ['i-x','i-y','i-rot','i-gap','i-dur','i-ease'].forEach(id => $(id).addEventListener('input', apply));
+  $('b-preview').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    document.querySelectorAll('.nudge').forEach(b => b.classList.toggle('preview', on));
+  });
+  $('b-reset').addEventListener('click', () => {
+    $('i-x').value = defs.x; $('i-y').value = defs.y; $('i-rot').value = defs.rot; $('i-dur').value = defs.dur; $('i-ease').value = defs.ease; $('i-gap').value = defs.gap; apply();
+  });
+  apply();
   const btns = document.querySelectorAll('.radius button');
   btns.forEach(b => b.addEventListener('click', () => {
     document.documentElement.style.setProperty('--r', b.dataset.r);

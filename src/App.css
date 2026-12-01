@@ -16,6 +16,14 @@
   --glass: rgba(14, 26, 43, 0.86);
   --border: rgba(147, 163, 184, 0.22);
   --font-display: 'Bricolage Grotesque', 'Public Sans', sans-serif;
+  /* Botones: radio y movimiento del icono al pasar el ratón */
+  --btn-radius: 12px;
+  --nudge-x: 10px;
+  --nudge-y: -7px;
+  --nudge-rot: -20deg;
+  --nudge-dur: 350ms;
+  --nudge-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nudge-gap: 14px;
   --font-body: 'Public Sans', system-ui, sans-serif;
 }
 
@@ -241,7 +249,7 @@ h5 {
   gap: 5px;
   background: rgba(147, 163, 184, 0.1);
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--btn-radius);
   border: 1px solid var(--border);
   cursor: pointer;
   font-size: 0.85rem;
@@ -410,7 +418,7 @@ h5 {
 .btn {
   padding: 12px 30px;
   /* Slight increase */
-  border-radius: 6px;
+  border-radius: var(--btn-radius);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -427,6 +435,29 @@ h5 {
 
 .btn:hover {
   border-color: var(--text-primary);
+}
+
+/* Icono que se desplaza en la dirección de la acción */
+.btn,
+.email-btn {
+  gap: var(--nudge-gap);
+}
+
+.btn i,
+.email-btn i {
+  transition: transform var(--nudge-dur) var(--nudge-ease);
+}
+
+.btn:hover i,
+.btn:focus-visible i,
+.email-btn:hover i,
+.email-btn:focus-visible i {
+  transform: translate(var(--nudge-x), var(--nudge-y));
+}
+
+.btn:hover i.fa-paper-plane,
+.btn:focus-visible i.fa-paper-plane {
+  transform: translate(var(--nudge-x), var(--nudge-y)) rotate(var(--nudge-rot));
 }
 
 /* Primary = main call to action (filled), secondary = outline */
@@ -982,7 +1013,7 @@ h5 {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--btn-radius);
   border: 1px solid var(--border);
   transition: color 0.2s, border-color 0.2s;
   font-size: 0.95rem;
@@ -1018,7 +1049,7 @@ h5 {
 .icon-btn {
   flex-shrink: 0;
   width: 50px;
-  border-radius: 6px;
+  border-radius: var(--btn-radius);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-primary);

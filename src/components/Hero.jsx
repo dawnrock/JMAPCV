@@ -28,7 +28,7 @@ const Hero = () => {
                             <i className="fas fa-paper-plane" aria-hidden="true"></i> {t('hero.contact')}
                         </button>
                         <a href="/cv.html" target="_blank" rel="noopener noreferrer" className="btn secondary">
-                            <i className="fas fa-eye" aria-hidden="true"></i> {t('hero.view_cv')}
+                            <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> {t('hero.view_cv')}
                         </a>
                     </div>
                 </motion.div>
