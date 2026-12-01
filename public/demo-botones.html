@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Demo de botones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0e1a2b; --panel: #15243a; --rule: #263852;
+    --text: #eaf0f7; --muted: #93a3b8;
+    --marker: #f5c04a; --marker-hover: #ffd36e; --marker-ink: #1b1400;
+    --r: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Public Sans', system-ui, sans-serif; line-height: 1.6; padding: 48px 20px 80px; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1; margin-bottom: 12px; }
+  h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.35rem; margin-bottom: 4px; }
+  .intro { color: var(--muted); max-width: 40em; margin-bottom: 28px; }
+  .radius { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 40px; color: var(--muted); }
+  .radius button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--rule); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  .radius button[aria-pressed="true"] { border-color: var(--marker); color: var(--marker); }
+  section { padding: 28px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center; }
+  section p { color: var(--muted); font-size: 0.95rem; max-width: 34em; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 680px) { section { grid-template-columns: 1fr; } }
+
+  /* Base común: misma medida y tipografía que en la web */
+  .b { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 12px 30px; font: 500 1rem 'Public Sans', sans-serif; color: var(--text); background: transparent; border: 1px solid rgba(147,163,184,.4); border-radius: var(--r); cursor: pointer; text-decoration: none; overflow: hidden; isolation: isolate; }
+  .b.p { background: var(--marker); border-color: var(--marker); color: var(--marker-ink); font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--marker); outline-offset: 3px; }
+
+  /* 1 · Sombra sólida que se hunde al pulsar (eco del bloque amarillo de la foto) */
+  .lift { transition: transform .18s ease, box-shadow .18s ease; overflow: visible; }
+  .lift.p { box-shadow: 4px 4px 0 0 #b98a25; }
+  .lift:not(.p) { box-shadow: 4px 4px 0 0 var(--rule); }
+  .lift:hover { transform: translate(-2px, -2px); }
+  .lift.p:hover { box-shadow: 6px 6px 0 0 #b98a25; }
+  .lift:not(.p):hover { box-shadow: 6px 6px 0 0 var(--rule); }
+  .lift:active { transform: translate(4px, 4px); box-shadow: 0 0 0 0 transparent !important; transition-duration: .06s; }
+
+  /* 2 · Relleno que barre de izquierda a derecha */
+  .sweep::before { content: ''; position: absolute; inset: 0; background: var(--marker); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.65,0,.35,1); z-index: -1; }
+  .sweep { transition: color .35s ease, border-color .35s ease; }
+  .sweep:hover { color: var(--marker-ink); border-color: var(--marker); }
+  .sweep:hover::before { transform: scaleX(1); }
+  .sweep.p::before { background: var(--text); }
+  .sweep.p:hover { border-color: var(--text); }
+
+  /* 3 · El icono se desplaza en la dirección de la acción */
+  .nudge i { transition: transform .25s ease; }
+  .nudge:hover i.fa-paper-plane { transform: translate(4px, -3px) rotate(-8deg); }
+  .nudge:hover i.fa-arrow-up-right-from-square { transform: translate(3px, -3px); }
+  .nudge.p:hover { background: var(--marker-hover); border-color: var(--marker-hover); }
+  .nudge:not(.p):hover { border-color: var(--text); }
+
+  /* 4 · Destello que recorre el botón */
+  .shine::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); transition: left .6s ease; }
+  .shine:not(.p)::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent); }
+  .shine:hover::after { left: 130%; }
+
+  /* 5 · Borde que se dibuja alrededor */
+  .draw { border-color: transparent; background:
+      linear-gradient(var(--marker), var(--marker)) left top / 0 1px no-repeat,
+      linear-gradient(var(--marker), var(--marker)) right top / 1px 0 no-repeat,
+      linear-gradient(var(--marker), var(--marker)) right bottom / 0 1px no-repeat,
+      linear-gradient(var(--marker), var(--marker)) left bottom / 1px 0 no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(147,163,184,.4); transition: background-size .2s linear, color .3s; }
+  .draw:hover { color: var(--marker); background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%; }
+  .draw.p { background-color: var(--marker); box-shadow: none; }
+  .draw.p:hover { color: var(--marker-ink); background-color: var(--marker-hover); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b, .b::before, .b::after, .b i { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Botones animados</h1>
+  <p class="intro">Pasa el ratón por encima de cada botón y haz clic para ver la animación (en el móvil, mantén el dedo pulsado). Arriba puedes cambiar el redondeo de las esquinas, que se aplica a todos.</p>
+
+  <div class="radius" role="group" aria-label="Redondeo de las esquinas">
+    Esquinas:
+    <button type="button" data-r="6px" aria-pressed="false">6 px</button>
+    <button type="button" data-r="12px" aria-pressed="true">12 px</button>
+    <button type="button" data-r="999px" aria-pressed="false">Píldora</button>
+  </div>
+
+  <section>
+    <div><h2>1. Sombra que se hunde</h2><p>El botón lleva una sombra sólida, como el bloque amarillo detrás de tu foto. Al pasar el ratón se eleva y al hacer clic se hunde, como una tecla.</p></div>
+    <div class="row"><a href="#" class="b p lift"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b lift"><i class="fas fa-eye"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>2. Relleno que barre</h2><p>El color de fondo entra deslizándose de izquierda a derecha.</p></div>
+    <div class="row"><a href="#" class="b p sweep"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b sweep"><i class="fas fa-eye"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>3. Icono que se mueve</h2><p>Solo se mueve el icono, en la dirección de la acción: el avión de papel "sale volando" y la flecha apunta hacia fuera. Es el más discreto.</p></div>
+    <div class="row"><a href="#" class="b p nudge"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b nudge"><i class="fas fa-arrow-up-right-from-square"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>4. Destello</h2><p>Un reflejo de luz recorre el botón al pasar el ratón.</p></div>
+    <div class="row"><a href="#" class="b p shine"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b shine"><i class="fas fa-eye"></i> Ver CV</a></div>
+  </section>
+  <section>
+    <div><h2>5. Borde que se dibuja</h2><p>En el botón secundario, el borde amarillo se va trazando alrededor.</p></div>
+    <div class="row"><a href="#" class="b p draw"><i class="fas fa-paper-plane"></i> Contactar</a><a href="#" class="b draw"><i class="fas fa-eye"></i> Ver CV</a></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('a.b').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  const btns = document.querySelectorAll('.radius button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    document.documentElement.style.setProperty('--r', b.dataset.r);
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>
