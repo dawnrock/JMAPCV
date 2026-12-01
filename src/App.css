@@ -9,10 +9,10 @@
   /* Rotulador de revisor: el único acento cálido */
   --marker: #f5c04a;
   --marker-ink: #1b1400;
-  /* Enlaces y estados interactivos */
-  --accent: #5ec4b6;
-  --accent-secondary: #5ec4b6;
-  --accent-glow: rgba(94, 196, 182, 0.25);
+  /* Estados interactivos: el mismo amarillo, solo dos colores en toda la web */
+  --accent: var(--marker);
+  --accent-secondary: var(--marker);
+  --accent-glow: rgba(245, 192, 74, 0.25);
   --glass: rgba(14, 26, 43, 0.86);
   --border: rgba(147, 163, 184, 0.22);
   --font-display: 'Bricolage Grotesque', 'Public Sans', sans-serif;
@@ -101,13 +101,8 @@ h5 {
 
 /* Rotulador: marca los datos que un revisor querría ver primero */
 .hero-text p strong {
-  color: var(--marker-ink);
+  color: var(--marker);
   font-weight: 600;
-  background: linear-gradient(transparent 12%, var(--marker) 12%, var(--marker) 88%, transparent 88%);
-  padding: 0 0.2em;
-  margin: 0 -0.05em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .section-title i,
@@ -265,7 +260,6 @@ h5 {
 
 .lang-switcher span.active {
   color: var(--accent);
-  text-shadow: 0 0 8px var(--accent-glow);
 }
 
 .lang-switcher .separator {
@@ -624,7 +618,7 @@ h5 {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 .timeline-content .date {
@@ -837,7 +831,7 @@ h5 {
   align-self: center;
   font-size: 2rem;
   color: var(--accent-secondary);
-  background: rgba(94, 196, 182, 0.1);
+  background: rgba(245, 192, 74, 0.1);
   width: 60px;
   height: 60px;
   display: flex;
@@ -1038,7 +1032,7 @@ h5 {
 }
 
 .copy-btn.copied {
-  background: rgba(94, 196, 182, 0.1);
+  background: rgba(245, 192, 74, 0.1);
   border-color: var(--accent-secondary);
   color: var(--accent-secondary);
 }
