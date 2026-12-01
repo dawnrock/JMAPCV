@@ -414,7 +414,7 @@ h5 {
 }
 
 .btn {
-  padding: 12px 30px;
+  padding: 13px 31px;
   /* Slight increase */
   border-radius: var(--btn-radius);
   font-weight: 500;
@@ -480,6 +480,50 @@ h5 {
 .icon-btn:hover::before,
 .icon-btn:focus-visible::before {
   transform: scaleX(1);
+}
+
+/* El contorno se dibuja con ::after en lugar de border: así el relleno (::before)
+   cubre el botón entero y no queda una franja sin rellenar en pantallas con
+   escalado no entero (p. ej. 125 %), donde el borde cae a medio píxel. */
+.btn,
+.contact-btn,
+.social-btn,
+.icon-btn {
+  border: 0 !important;
+  --btn-line: rgba(147, 163, 184, 0.4);
+}
+
+.btn::after,
+.contact-btn::after,
+.social-btn::after,
+.icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--btn-line);
+  pointer-events: none;
+  transition: box-shadow var(--sweep-dur) ease;
+}
+
+.contact-btn,
+.social-btn,
+.icon-btn {
+  --btn-line: var(--border);
+}
+
+.btn.primary,
+.email-btn,
+.copy-btn.copied,
+.btn:hover,
+.btn:focus-visible,
+.contact-btn:hover,
+.contact-btn:focus-visible,
+.social-btn:hover,
+.social-btn:focus-visible,
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  --btn-line: var(--marker);
 }
 
 /* Secundarios: blanco en reposo, amarillo al pasar el ratón */
@@ -1026,7 +1070,7 @@ h5 {
 }
 
 .contact-secondary .social-btn {
-  padding: 12px 18px;
+  padding: 13px 19px;
   white-space: nowrap;
 }
 
@@ -1043,7 +1087,7 @@ h5 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 12px 25px;
+  padding: 13px 26px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-primary);
   text-decoration: none;
@@ -1065,7 +1109,7 @@ h5 {
 
 .email-btn {
   min-width: 0;
-  padding: 14px 28px;
+  padding: 15px 29px;
   font-weight: 600;
   color: var(--marker-ink);
   border-color: var(--marker);
@@ -1138,7 +1182,7 @@ h5 {
     flex: 1;
     width: auto;
     max-width: none;
-    padding: 12px 14px;
+    padding: 13px 15px;
   }
 }
 
