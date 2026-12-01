@@ -17,7 +17,7 @@
   --border: rgba(147, 163, 184, 0.22);
   --font-display: 'Bricolage Grotesque', 'Public Sans', sans-serif;
   /* Botones: radio y movimiento del icono al pasar el ratón */
-  --btn-radius: 12px;
+  --btn-radius: 999px;
   --nudge-x: 14px;
   --nudge-y: -3px;
   --nudge-rot: 19deg;
