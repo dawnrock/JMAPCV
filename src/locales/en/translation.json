@@ -12,7 +12,8 @@
     "open_menu": "Open menu",
     "close_menu": "Close menu",
     "main": "Main navigation",
-    "switch_lang": "Cambiar a Español"
+    "switch_lang": "Cambiar a Español",
+    "projects": "Projects"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -70,11 +71,48 @@
       }
     }
   },
+  "projects": {
+    "title": "Personal Projects",
+    "repo": "Code (GitHub)",
+    "demo": "Open on Render",
+    "render_note": "Hosted on Render's free plan: if the service is asleep, the first load can take about a minute.",
+    "items": {
+      "monabank": {
+        "name": "monA Bank · DDD with Java and Spring Boot",
+        "date": "2026",
+        "summary": "A checking-accounts banking application that brings together two courses: Domain-Driven Design with Java 21 and Spring Boot, and software development with Claude Code. The same domain is built with two architectures, each on its own branch and with its own deployment.",
+        "features": [
+          "Domain modelled with DDD: aggregates, entities, value objects and domain events with a transactional outbox.",
+          "Customer sign-up, deposits, withdrawals, transfers and foreign-currency accounts revalued with real exchange rates.",
+          "Security with Spring Security: BCrypt login, a JWT-secured REST API and sign-in with Auth0 (OIDC).",
+          "OpenAPI 3.1 contract with Swagger UI, contract tests and architecture rules checked with ArchUnit.",
+          "PostgreSQL on Neon with Flyway migrations, Docker image, GitHub Actions CI and deployment on Render.",
+          "Built with Claude Code from GitHub issues: skills, subagents and hooks, with every change reviewed."
+        ],
+        "variants": {
+          "monolithic": {
+            "name": "Layered monolith",
+            "desc": "Phase 1: Thymeleaf web and REST API on top of application, domain and persistence layers."
+          },
+          "hexagonal": {
+            "name": "Hexagonal architecture",
+            "desc": "Phase 2: ports and adapters, domain events and swappable adapters. Active branch."
+          }
+        }
+      }
+    }
+  },
   "education": {
     "title": "Education",
     "courses_title": "Recent courses",
     "academic_title": "Academic background",
     "courses": [
+      {
+        "degree": "Transformers and LLMs: Building Programming Assistants",
+        "school": "DEXS · Knowmad Mood",
+        "date": "Dec 2026 · 16 h",
+        "note": "Language models and the Transformer architecture, building a Transformer with Python and PyTorch, Hugging Face models, fine-tuning pretrained models and building a programming assistant."
+      },
       {
         "degree": "Clean Code and Refactoring",
         "school": "DEXS · Knowmad Mood",

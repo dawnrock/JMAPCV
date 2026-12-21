@@ -39,9 +39,18 @@ Desarrollador Full Stack con 5 años de experiencia en todo el ciclo de vida del
     *   Aplicación que conecta los puertos pesqueros con los laboratorios públicos de análisis sanitarios.
     *   **Tecnologías**: Angular 12, .NET (LINQ, Entity Framework), PostgreSQL.
 
+## Proyectos personales
+
+### monA Bank · DDD con Java y Spring Boot (2026)
+Aplicación de banca de cuentas corrientes con dominio modelado con DDD, implementada en dos arquitecturas, cada una con su rama y su despliegue en Render.
+*   **Monolito en capas**: [código](https://github.com/dawnrock/Proyect-DDD-Claude/tree/Monolithic) · [demo](https://mon-e-bank-monolithic.onrender.com)
+*   **Arquitectura hexagonal**: [código](https://github.com/dawnrock/Proyect-DDD-Claude/tree/Hexagonal) · [demo](https://proyect-ddd-claude.onrender.com)
+*   **Tecnologías**: Java 21, Spring Boot, Spring Security / JWT, Auth0, PostgreSQL (Neon), Flyway, Thymeleaf, HTMX, OpenAPI, JUnit 5, ArchUnit, Docker, GitHub Actions, Render, Claude Code.
+
 ## Formación
 
 ### Cursos recientes
+- **Transformers y LLM: Desarrollo de Asistentes de Programación** | DEXS · Knowmad Mood (Dic 2026, 16 h)
 - **Clean Code y refactorización** | DEXS · Knowmad Mood (Nov 2026, 16 h)
 - **Diseño de API REST. OpenAPI** | DEXS · Knowmad Mood (Nov 2026, 16 h)
 - **Domain-Driven Design (DDD)** | DEXS · Knowmad Mood (Oct 2026, 16 h)

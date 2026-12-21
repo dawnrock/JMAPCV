@@ -46,6 +46,7 @@ const Navbar = () => {
         { id: 'about', label: t('nav.about'), icon: 'fa-user' },
         { id: 'skills', label: t('nav.skills'), icon: 'fa-code' },
         { id: 'experience', label: t('nav.experience'), icon: 'fa-briefcase' },
+        { id: 'projects', label: t('nav.projects'), icon: 'fa-laptop-code' },
         { id: 'education', label: t('nav.education'), icon: 'fa-graduation-cap' },
         { id: 'horizonte', label: t('nav.horizonte'), icon: 'fa-rocket' },
         { id: 'ia', label: t('nav.ia'), icon: 'fa-robot' },

@@ -12,7 +12,8 @@
         "open_menu": "Abrir menú",
         "close_menu": "Cerrar menú",
         "main": "Navegación principal",
-        "switch_lang": "Switch to English"
+        "switch_lang": "Switch to English",
+        "projects": "Proyectos"
     },
     "hero": {
         "greeting": "Hola, soy",
@@ -70,11 +71,48 @@
             }
         }
     },
+    "projects": {
+        "title": "Proyectos Personales",
+        "repo": "Código (GitHub)",
+        "demo": "Ver en Render",
+        "render_note": "Desplegado en el plan gratuito de Render: si el servicio está en reposo, la primera carga puede tardar alrededor de un minuto.",
+        "items": {
+            "monabank": {
+                "name": "monA Bank · DDD con Java y Spring Boot",
+                "date": "2026",
+                "summary": "Aplicación de banca de cuentas corrientes que une dos cursos: Domain-Driven Design con Java 21 y Spring Boot, y desarrollo de software con Claude Code. El mismo dominio se implementa con dos arquitecturas, cada una en su rama y con su propio despliegue.",
+                "features": [
+                    "Dominio modelado con DDD: agregados, entidades, objetos de valor y eventos de dominio con outbox transaccional.",
+                    "Alta de clientes, ingresos, retiradas, transferencias y cuentas en divisa con revalorización según tipos de cambio reales.",
+                    "Seguridad con Spring Security: login con BCrypt, API REST con JWT e inicio de sesión con Auth0 (OIDC).",
+                    "Contrato OpenAPI 3.1 con Swagger UI, tests de contrato y reglas de arquitectura verificadas con ArchUnit.",
+                    "PostgreSQL en Neon con migraciones Flyway, imagen Docker, CI con GitHub Actions y despliegue en Render.",
+                    "Desarrollado con Claude Code a partir de issues de GitHub: skills, subagentes y hooks, revisando cada cambio."
+                ],
+                "variants": {
+                    "monolithic": {
+                        "name": "Monolito en capas",
+                        "desc": "Fase 1: web Thymeleaf y API REST sobre capas de aplicación, dominio y persistencia."
+                    },
+                    "hexagonal": {
+                        "name": "Arquitectura hexagonal",
+                        "desc": "Fase 2: puertos y adaptadores, eventos de dominio y adaptadores intercambiables. Rama activa."
+                    }
+                }
+            }
+        }
+    },
     "education": {
         "title": "Formación",
         "courses_title": "Cursos recientes",
         "academic_title": "Formación académica",
         "courses": [
+            {
+                "degree": "Transformers y LLM: Desarrollo de Asistentes de Programación",
+                "school": "DEXS · Knowmad Mood",
+                "date": "Dic 2026 · 16 h",
+                "note": "Modelos de lenguaje y arquitectura Transformer, construcción de un Transformer con Python y PyTorch, modelos de Hugging Face, fine-tuning de modelos preentrenados y desarrollo de un asistente de programación."
+            },
             {
                 "degree": "Clean Code y refactorización",
                 "school": "DEXS · Knowmad Mood",
