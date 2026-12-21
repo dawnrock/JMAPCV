@@ -234,14 +234,48 @@ body {
     margin-bottom: 0.5rem;
 }
 
-.job-details ul {
+.job-details ul,
+.projects ul {
     margin-left: 1.2rem;
     margin-top: 0.5rem;
     color: var(--text-light);
 }
 
-.job-details li {
+.job-details li,
+.projects li {
     margin-bottom: 0.2rem;
+}
+
+.projects {
+    margin-bottom: 1.2rem;
+}
+
+.project-tech {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.project-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.project-links a {
+    color: var(--accent-color);
+    font-weight: 600;
 }
 
 .edu-item {
@@ -337,7 +371,7 @@ body {
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
-        font-size: 12.2px !important;
+        font-size: 11.8px !important;
         line-height: 1.42 !important;
     }
 
@@ -433,7 +467,7 @@ body {
     }
 
     .main-content {
-        padding: 1.8rem 2.2rem !important;
+        padding: 1.5rem 2.2rem !important;
         background-color: var(--bg-main) !important;
         height: 100% !important;
         min-height: 297mm !important;
@@ -441,8 +475,8 @@ body {
 
     .main-content h3 {
         font-size: 1.2rem !important;
-        margin-top: 0.95rem !important;
-        margin-bottom: 0.65rem !important;
+        margin-top: 0.8rem !important;
+        margin-bottom: 0.55rem !important;
         padding-bottom: 0.25rem !important;
     }
 
@@ -451,13 +485,13 @@ body {
     }
 
     .summary p {
-        padding-bottom: 0.7rem !important;
+        padding-bottom: 0.5rem !important;
         font-size: 0.94rem !important;
         line-height: 1.42 !important;
     }
 
     .job-item {
-        margin-bottom: 0.95rem !important;
+        margin-bottom: 0.7rem !important;
     }
 
     .job-header {
@@ -473,8 +507,8 @@ body {
     }
 
     .project-highlight {
-        padding: 0.65rem 0.9rem !important;
-        margin: 0.5rem 0 !important;
+        padding: 0.55rem 0.9rem !important;
+        margin: 0.4rem 0 !important;
         break-inside: avoid !important;
         background-color: #f8f9fa !important;
         -webkit-print-color-adjust: exact !important;
@@ -495,12 +529,14 @@ body {
         line-height: 1.36 !important;
     }
 
-    .job-details ul {
+    .job-details ul,
+    .projects ul {
         margin-left: 1.2rem !important;
         margin-top: 0.35rem !important;
     }
 
-    .job-details li {
+    .job-details li,
+    .projects li {
         font-size: 0.86rem !important;
         margin-bottom: 0.18rem !important;
         line-height: 1.35 !important;
@@ -517,8 +553,28 @@ body {
         grid-column: 1 / -1 !important;
     }
 
+    /* Título arriba; centro y fecha en la misma línea debajo */
     .edu-item {
-        margin-bottom: 0.55rem !important;
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        column-gap: 0.6rem !important;
+        align-items: baseline !important;
+        margin-bottom: 0.4rem !important;
+    }
+
+    .edu-header {
+        display: contents !important;
+    }
+
+    .edu-header h4 {
+        grid-column: 1 / -1 !important;
+        line-height: 1.25 !important;
+    }
+
+    .project-tech {
+        margin-top: 0.2rem !important;
+        font-size: 0.84rem !important;
+        line-height: 1.35 !important;
     }
 
     .edu-header h4 {
@@ -536,6 +592,23 @@ body {
     a {
         text-decoration: none !important;
         color: inherit !important;
+    }
+
+    .projects {
+        margin-bottom: 0 !important;
+    }
+
+    .project-title-row {
+        margin-bottom: 0.2rem !important;
+    }
+
+    .project-links {
+        font-size: 0.82rem !important;
+    }
+
+    .project-links a {
+        color: var(--accent-color) !important;
+        font-weight: 600 !important;
     }
 
     .contact-item i {

@@ -920,6 +920,7 @@ h5 {
 #ia,
 #experience,
 #education,
+#projects,
 #skills,
 #horizonte,
 #contact {
@@ -933,6 +934,121 @@ h5 {
   scroll-margin-top: 100px;
 
   margin-bottom: 72px;
+}
+
+/* Personal Projects */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 900px;
+}
+
+.personal-project {
+  background: var(--bg-card);
+  border-radius: 6px;
+  padding: 24px 26px;
+}
+
+.personal-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.personal-project-header h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.personal-project-header .date {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.personal-project-summary {
+  color: var(--text-body);
+  margin-bottom: 14px;
+  line-height: 1.65;
+}
+
+.personal-project-features {
+  margin: 0 0 18px 1.1em;
+  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.personal-project-features li + li {
+  margin-top: 4px;
+}
+
+.personal-project-features li::marker {
+  color: var(--marker);
+}
+
+.project-variants {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-variant {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project-variant h4 {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.project-variant p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.project-variant-links {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.btn.btn-small {
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  --btn-gap: 10px;
+}
+
+.project-note {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .personal-project {
+    padding: 20px 18px;
+  }
+
+  .personal-project-header,
+  .project-variant {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-variant-links {
+    flex-wrap: wrap;
+  }
 }
 
 /* Education Section Styles */
